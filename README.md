@@ -16,7 +16,7 @@ terpendek? Masalah ini adalah *Traveling Salesman Problem* (TSP). Proyek ini mem
 
 ```
 muter-solo/
-  data/         titik.csv, jarak_km.csv
+  data/         titik.csv, jarak_km.csv, jarak_manual.csv
   src/          algorithms.py, algos_baseline.py, baca_data.py, visual.py,
                 ambil_matriks_terpendek.py (opsional)
   experiments/  benchmark.py
@@ -59,6 +59,8 @@ Hasil lengkap (angka dan grafik) ada di folder `results/`.
 
 - `data/titik.csv`: 14 titik (id 0 = Stasiun Solo Balapan, id 1-13 = destinasi) beserta koordinat.
 - `data/jarak_km.csv`: matriks jarak 14 x 14 dalam km (baris = dari, kolom = ke).
+- `data/jarak_manual.csv`: jarak dari Solo Balapan ke 13 destinasi yang diukur manual di Google Maps (rute tercepat),
+  dipakai hanya sebagai pembanding untuk memeriksa kewajaran matriks. Tidak dipakai oleh algoritma.
 
 Cara pembuatan `jarak_km.csv`: jarak **terpendek** (bukan tercepat) pada jaringan jalan kendaraan bermotor
 OpenStreetMap (`network_type="drive"`), dihitung dengan algoritma Dijkstra berbobot panjang jalan.
@@ -72,7 +74,8 @@ sehingga bisa memakan beberapa menit):
 python src/ambil_matriks_terpendek.py
 ```
 
-Script membaca `data/titik.csv`, menyimpan hasilnya ke `data/jarak_km.csv`, dan menyimpan peta unduhan sementara ke
+Script membaca `data/titik.csv`, membandingkan hasilnya dengan `data/jarak_manual.csv` (bila ada), menyimpan matriks ke
+`data/jarak_km.csv`, dan menyimpan peta unduhan sementara ke
 `data/peta_solo.graphml` (file ini besar dan tidak ikut di-commit).
 
 Data peta (c) OpenStreetMap contributors.
