@@ -1,0 +1,5 @@
+algoritma,rute,jarak_km,selisih_dari_optimal_persen,simpul_diperiksa,waktu_ms
+Brute force,Stasiun Solo Balapan -> Masjid Raya Sheikh Zayed -> Solo Safari -> Keraton Kasunanan -> Pura Mangkunegaran -> Taman Balekambang -> Stasiun Solo Balapan,15.869,0.0,120,0.0928
+Greedy,Stasiun Solo Balapan -> Masjid Raya Sheikh Zayed -> Pura Mangkunegaran -> Keraton Kasunanan -> Taman Balekambang -> Solo Safari -> Stasiun Solo Balapan,19.774,24.61,,0.0053
+Backtracking,Stasiun Solo Balapan -> Masjid Raya Sheikh Zayed -> Solo Safari -> Keraton Kasunanan -> Pura Mangkunegaran -> Taman Balekambang -> Stasiun Solo Balapan,15.869,0.0,309,0.1989
+Branch and Bound,Stasiun Solo Balapan -> Masjid Raya Sheikh Zayed -> Solo Safari -> Keraton Kasunanan -> Pura Mangkunegaran -> Taman Balekambang -> Stasiun Solo Balapan,15.869,0.0,163,0.335

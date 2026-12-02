@@ -1,0 +1,5 @@
+matplotlib>=3.5
+
+# Opsional: hanya untuk membuat ulang data/jarak_km.csv lewat src/ambil_matriks_terpendek.py
+# osmnx
+# networkx
