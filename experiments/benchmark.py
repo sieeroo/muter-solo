@@ -20,8 +20,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src"))
 from baca_data import muat, submatriks
 from algos_baseline import brute_force, nearest_neighbor
-from algorithms import backtracking, branch_and_bound
-from uji_kebenaran import periksa, jumlah_lolos
+from algorithms import backtracking, branch_and_bound, periksa, jumlah_lolos
 from visual import gambar_peta, gambar_simpul
 
 DATA = os.path.join(ROOT, "data")

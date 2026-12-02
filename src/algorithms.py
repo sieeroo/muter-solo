@@ -74,3 +74,31 @@ def branch_and_bound(d):
 
     rec(0, set(), [], 0) # mulainya dari SB dan belum ada yang dikunjungi sehingga jarak 0
     return best[0], best[1], nodes[0]
+
+# uji kebenaran: memastikan semua hasil algoritma konsisten
+
+lolos = [0]     # penghitung berapa kali uji kebenaran lolos
+
+
+def jumlah_lolos():
+    return lolos[0]
+
+
+def periksa(d, hasil, n):
+    # algoritma eksak (Backtracking dan Branch and Bound) harus menghasilkan jarak optimal yang sama
+    bt, bb = hasil["Backtracking"][0], hasil["Branch and Bound"][0]
+    assert abs(bt - bb) < 1e-9, f"n={n}: Backtracking ({bt}) berbeda dari Branch and Bound ({bb})"
+
+    # kalau brute force ikut dijalankan, jaraknya juga harus sama
+    if "Brute force" in hasil:
+        bf = hasil["Brute force"][0]
+        assert abs(bf - bt) < 1e-9, f"n={n}: Brute force ({bf}) berbeda dari Backtracking ({bt})"
+
+    # setiap rute harus memuat semua destinasi, dan biayanya cocok dengan jarak rute itu
+    for nama, (biaya, rute, _, _) in hasil.items():
+        assert sorted(rute) == list(range(1, n + 1)), f"{nama}: rute bukan permutasi semua destinasi"
+        assert abs(total(rute, d) - biaya) < 1e-9, f"{nama}: biaya tidak cocok dengan rutenya"
+
+    # greedy tidak mungkin lebih baik dari rute optimal
+    assert hasil["Greedy"][0] >= bt - 1e-9, "Greedy tidak mungkin lebih baik dari optimal"
+    lolos[0] += 1
