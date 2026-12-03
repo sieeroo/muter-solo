@@ -60,7 +60,7 @@ def gambar_peta(titik, kasus, rute, dk, biaya, path):
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     fig.savefig(path, dpi=160)
     plt.close(fig)
-    print(f"\nTersimpan: {os.path.relpath(path, ROOT)}")
+    # print(f"\nTersimpan: {os.path.relpath(path, ROOT)}")
 
 
 def gambar_simpul(agg, n_maks, batas_bf, path):
@@ -84,4 +84,4 @@ def gambar_simpul(agg, n_maks, batas_bf, path):
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     fig.savefig(path, dpi=160)
     plt.close(fig)
-    print(f"\nTersimpan: {os.path.relpath(path, ROOT)}")
+    # print(f"\nTersimpan: {os.path.relpath(path, ROOT)}")

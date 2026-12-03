@@ -1,19 +1,3 @@
-"""ambil_matriks_terpendek.py - matriks JARAK TERPENDEK di jaringan jalan nyata (bukan rute tercepat).
-
-Beda dengan Google Maps dan OSRM (yang memilih rute tercepat lalu melaporkan jaraknya), script ini
-mencari jalur dengan JARAK TOTAL TERKECIL memakai algoritma Dijkstra pada graf jalan OpenStreetMap.
-Jalan searah (one-way) diperhitungkan, jadi matriksnya bisa asimetris.
-
-Persiapan (sekali saja):  pip install osmnx networkx
-Cara pakai (semua file ada di folder data/):
-  1. Isi lat dan lon tiap titik di data/titik.csv (kolom terpisah, pakai titik sebagai desimal).
-  2. (Opsional) isi data/jarak_manual.csv (jarak Google Maps dari Solo Balapan) sebagai pembanding.
-  3. Jalankan:  python src/ambil_matriks_terpendek.py   (butuh internet, pertama kali bisa 1-3 menit)
-Hasil: data/jarak_km.csv (matriks, baris = dari, kolom = ke).
-
-Data peta: (c) OpenStreetMap contributors. Jaringan yang dipakai: jalan untuk kendaraan bermotor
-(network_type="drive"). Gang kecil yang hanya bisa dilewati motor atau pejalan kaki tidak ikut.
-"""
 import csv
 import os
 import time

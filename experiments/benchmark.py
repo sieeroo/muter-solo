@@ -1,12 +1,3 @@
-"""Benchmark perbandingan algoritma TSP untuk rute wisata Solo.
-
-Ada dua percobaan:
-1. Studi kasus 5 destinasi: rute, jarak, simpul, dan waktu tiap algoritma.
-2. Uji skalabilitas: jumlah destinasi dinaikkan dari 5 sampai 13.
-
-Hasilnya disimpan di folder results/ (file csv dan gambar).
-Kalau dijalankan dengan --cepat, percobaan hanya sampai n = 11 supaya lebih singkat.
-"""
 import argparse
 import csv
 import os
@@ -69,8 +60,9 @@ def tulis_csv(path, kolom, baris):
 
 # --- studi kasus ---
 def studi_kasus(titik, d):
-    print("=" * 70)
+    print("=" * 100)
     print("STUDI KASUS: 5 destinasi dari Solo Balapan")
+    print("=" * 100)
     # nama titik: stasiun dulu, lalu 5 destinasi studi kasus
     nama = [titik[0][1]] + [titik[i][1] for i in KASUS]
     # matriks jarak khusus untuk 5 destinasi tersebut
@@ -95,8 +87,9 @@ def studi_kasus(titik, d):
 
 # --- skalabilitas ---
 def skalabilitas(titik, d, n_maks, jumlah_subset):
-    print("=" * 70)
+    print("=" * 100)
     print(f"UJI SKALABILITAS: n = 5 sampai {n_maks} destinasi (subset acak dari 13 destinasi asli, seed {SEED})")
+    print("=" * 100)
     semua = list(range(1, len(titik)))      # 13 destinasi
     agg = {}                                # hasil rata-rata per (n, algoritma)
     for n in range(5, n_maks + 1):
@@ -105,8 +98,8 @@ def skalabilitas(titik, d, n_maks, jumlah_subset):
         kumpul = {}
         rng = random.Random(SEED + n)
         # n besar butuh waktu lama, jadi dikasih keterangan supaya tidak dikira berhenti
-        if n >= 12:
-            print(f"  n = {n} ({k} subset) ... bisa memakan waktu, harap tunggu", flush=True)
+        # if n >= 12:
+        #     print(f"  n = {n} ({k} subset) ... bisa memakan waktu, harap tunggu", flush=True)
         for s in range(k):
             idx = semua if n == len(semua) else rng.sample(semua, n)
             hasil = jalankan(submatriks(d, idx), n)
@@ -143,9 +136,9 @@ def main():
     print(f"Data dimuat: {len(titik)} titik ({titik[0][1]} + {len(titik) - 1} destinasi)")
     studi_kasus(titik, d)
     skalabilitas(titik, d, n_maks=11 if args.cepat else len(titik) - 1, jumlah_subset=3)
-    print("=" * 70)
-    print(f"UJI KEBENARAN: {jumlah_lolos()} percobaan, semua lolos (Backtracking = Branch and Bound"
-          f" = Brute force bila dijalankan)")
+    # print("=" * 70)
+    # print(f"UJI KEBENARAN: {jumlah_lolos()} percobaan, semua lolos (Backtracking = Branch and Bound"
+    #       f" = Brute force bila dijalankan)")
 
 
 if __name__ == "__main__":
